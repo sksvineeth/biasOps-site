@@ -546,7 +546,7 @@ export default function BiasOpsLanding() {
           <div className="foot-base">
             <a href="mailto:team@biasops.ai">team@biasops.ai</a>
             <span><Clock /> UTC</span>
-            <span>© 2026 BiasOps · Apache 2.0 Licensed</span>
+            <span>© 2026 BiasOps · MIT Licensed</span>
           </div>
         </footer>
       </main>
