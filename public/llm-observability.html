@@ -4,167 +4,53 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>LLM Compliance Observability · BiasOps</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#09090B;color:#E0E5EC}
-::selection{background:rgba(196,204,216,0.25);color:#E0E5EC}
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:#09090B}
-::-webkit-scrollbar-thumb{background:#141418;border-radius:3px}
-a{color:inherit;text-decoration:none}
-
-@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
-@keyframes fadeIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.3}}
-
-.text-shimmer{
-  background:linear-gradient(135deg,#E8ECF1 0%,#8A95A8 40%,#4A5568 70%,#8A95A8 100%);
-  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
-
-.noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.025;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.04;
-  background-image:linear-gradient(rgba(31,35,48,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(31,35,48,0.5) 1px,transparent 1px);
-  background-size:64px 64px}
-.glow-tl{position:fixed;top:-20%;left:-10%;width:60%;height:60%;z-index:0;pointer-events:none;border-radius:50%;opacity:0.07;
-  background:radial-gradient(circle,#C4CCD8 0%,transparent 70%)}
-
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  background:rgba(8,9,12,0.82);border-bottom:1px solid rgba(31,35,48,0.5);
-  height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
-.nav-brand{display:flex;align-items:center;gap:10px}
-.nav-brand span{font-size:18px;font-weight:800;letter-spacing:-0.5px}
-.nav-links{display:flex;gap:28px}
-.nav-links a{font-size:14px;color:#6C7690;transition:color 0.2s}
-.nav-links a:hover{color:#E0E5EC}
-.nav-cta{font-size:13px;font-weight:600;color:#09090B;background:#E0E5EC;padding:8px 20px;border-radius:99px;transition:background 0.2s}
-.nav-cta:hover{background:#C4CCD8}
-
-.hero{position:relative;z-index:1;padding:120px 40px 60px;max-width:900px;margin:0 auto;animation:fadeIn 0.8s cubic-bezier(0.16,1,0.3,1) forwards}
-.breadcrumb{font-size:13px;color:#6C7690;margin-bottom:24px}
-.breadcrumb a{color:#8A95A8;transition:color 0.2s}
-.breadcrumb a:hover{color:#E0E5EC}
-.hero h1{font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1.08;letter-spacing:-2.5px;color:#ECEFF4;margin-bottom:20px}
-.hero .subtitle{font-size:18px;color:#6C7690;line-height:1.7;max-width:700px;margin-bottom:32px}
-.hero .meta{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#6C7690}
-.hero .meta span{display:flex;align-items:center;gap:6px}
-.dot{width:6px;height:6px;border-radius:50%;background:#28C840}
-
-.content{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 40px 80px}
-
-h2{font-size:28px;font-weight:800;color:#ECEFF4;letter-spacing:-1.5px;margin:56px 0 20px}
-h2:first-of-type{margin-top:0}
-p.body{font-size:15px;color:#6C7690;line-height:1.8;margin-bottom:20px}
-p.body strong{color:#E0E5EC;font-weight:600}
-
-.scenario-card{background:#0F0F12;border:1px solid #141418;border-radius:16px;padding:28px;margin-bottom:48px;border-left:3px solid #A1A1AA}
-.scenario-card .label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A1A1AA;margin-bottom:8px}
-.scenario-card h3{font-size:20px;font-weight:700;color:#ECEFF4;margin-bottom:12px}
-.scenario-card p{font-size:15px;color:#6C7690;line-height:1.7}
-
-.comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0 48px}
-.comparison-col{background:#0F0F12;border:1px solid #141418;border-radius:14px;padding:22px}
-.comparison-col h4{font-size:13px;font-weight:600;color:#6C7690;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
-.comparison-col.biasops{border-color:#2A2E3D}
-.comparison-col ul{list-style:none;padding:0}
-.comparison-col li{font-size:13px;color:#6C7690;padding:5px 0;display:flex;align-items:center;gap:8px}
-.comparison-col.biasops li{color:#C4CCD8}
-.comparison-col li::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
-.comparison-col.generic li::before{background:#3E4559}
-.comparison-col.biasops li::before{background:#28C840}
-
-.layer-section{margin:48px 0;padding:32px;background:#0F0F12;border:1px solid #141418;border-radius:16px;position:relative;overflow:hidden}
-.layer-section .top-line{position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(196,204,216,0.12),transparent)}
-.layer-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:6px;margin-bottom:14px}
-.layer-section h3{font-size:22px;font-weight:800;color:#ECEFF4;letter-spacing:-1px;margin-bottom:8px}
-.layer-section .layer-subtitle{font-size:14px;color:#8A95A8;font-style:italic;margin-bottom:18px}
-.layer-section .layer-problem{font-size:14px;color:#6C7690;line-height:1.7;margin-bottom:20px;padding:16px;background:#111114;border-radius:10px;border-left:2px solid #3E4559}
-.layer-section .layer-problem em{color:#C4CCD8;font-style:normal}
-.layer-solution{font-size:14px;color:#C4CCD8;line-height:1.7;margin-bottom:18px}
-.checks-grid{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
-.check-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#111114;border:1px solid #141418;border-radius:8px}
-.check-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.check-item span{font-size:13px;color:#C4CCD8}
-.check-item .threshold{font-size:11px;color:#3E4559;font-family:'IBM Plex Mono',monospace;margin-left:auto;flex-shrink:0}
-.layer-differentiator{font-size:13px;color:#6C7690;padding:12px 14px;background:rgba(196,204,216,0.03);border-radius:8px;border-left:2px solid #C4CCD8}
-.layer-differentiator strong{color:#E0E5EC;font-weight:600}
-
-.trace-block{background:#0A0C10;border:1px solid #141418;border-radius:14px;overflow:hidden;margin:24px 0 48px}
-.trace-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #141418}
-.trace-header .dots{display:flex;gap:6px}
-.trace-header .dots span{width:10px;height:10px;border-radius:50%}
-.trace-header .filename{font-size:11px;color:#3E4559;font-family:'IBM Plex Mono',monospace}
-.trace-body{padding:18px 22px}
-.trace-step{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
-.trace-step:last-child{margin-bottom:0}
-.trace-icon{width:28px;height:28px;border-radius:8px;background:#111114;border:1px solid #141418;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:700;color:#C4CCD8;font-family:'IBM Plex Mono',monospace}
-.trace-content{flex:1}
-.trace-content .trace-label{font-size:12px;font-weight:600;color:#E0E5EC;margin-bottom:2px}
-.trace-content .trace-detail{font-size:12px;color:#6C7690;font-family:'IBM Plex Mono',monospace}
-.trace-content .trace-flag{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;margin-top:4px}
-.flag-pass{background:rgba(40,200,64,0.12);color:#28C840}
-.flag-fail{background:rgba(255,95,87,0.12);color:#FF5F57}
-.flag-warn{background:rgba(245,166,35,0.12);color:#A1A1AA}
-.trace-connector{width:1px;height:10px;background:#141418;margin:0 0 0 13px}
-
-.cta-section{text-align:center;padding:80px 0;border-top:1px solid rgba(31,35,48,0.5);margin-top:48px}
-.cta-section h2{font-size:36px;margin-bottom:16px}
-.cta-section p{font-size:16px;color:#6C7690;max-width:520px;margin:0 auto 28px}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;background:#E0E5EC;color:#09090B;font-weight:700;
-  padding:14px 32px;border-radius:99px;font-size:15px;transition:background 0.2s}
-.btn-primary:hover{background:#C4CCD8}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid #4A5568;color:#E0E5EC;font-weight:600;
-  padding:14px 32px;border-radius:99px;font-size:15px;transition:border-color 0.2s}
-.btn-ghost:hover{border-color:#C4CCD8}
-
-footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);padding:40px;text-align:center;font-size:12px;color:#3E4559}
-</style>
+<meta name="description" content="LLM observability tools tell you if the model is fast. BiasOps tells you if the model is legal." />
+<link rel="canonical" href="https://www.biasops.ai/llm-observability.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="BiasOps" />
+<meta property="og:url" content="https://www.biasops.ai/llm-observability.html" />
+<meta property="og:title" content="LLM Compliance Observability · BiasOps" />
+<meta property="og:description" content="LLM observability tools tell you if the model is fast. BiasOps tells you if the model is legal." />
+<meta property="og:image" content="https://www.biasops.ai/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site.css" />
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('biasops-theme')==='dark'?'dark':'light')}catch(e){}</script>
 </head>
 <body>
-
-<div class="noise"></div>
-<div class="grid-bg"></div>
-<div class="glow-tl"></div>
-
-<!-- NAV -->
-<nav>
-  <a href="/" class="nav-brand">
-    <svg width="30" height="30" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="nav-gm" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4E4E7"/><stop offset="40%" stop-color="#A1A1AA"/><stop offset="100%" stop-color="#52525B"/></linearGradient><linearGradient id="nav-gc" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#71717A"/><stop offset="50%" stop-color="#D4D4D8"/><stop offset="100%" stop-color="#71717A"/></linearGradient><linearGradient id="nav-gl" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E4E4E7"/><stop offset="100%" stop-color="#A1A1AA"/></linearGradient><linearGradient id="nav-gr" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#A1A1AA"/><stop offset="100%" stop-color="#52525B"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="url(#nav-gm)" stroke-width="1" opacity="0.35"/><polygon points="32,9 36,14 32,19 28,14" fill="url(#nav-gm)" stroke="#D4D4D8" stroke-width="0.3" opacity="0.9"/><line x1="32" y1="19" x2="32" y2="25" stroke="url(#nav-gm)" stroke-width="1.2" opacity="0.4"/><line x1="14" y1="25" x2="50" y2="25" stroke="url(#nav-gc)" stroke-width="1.2" opacity="0.35"/><line x1="19" y1="25" x2="18" y2="31" stroke="#A1A1AA" stroke-width="0.6" opacity="0.2"/><line x1="27" y1="25" x2="28" y2="31" stroke="#A1A1AA" stroke-width="0.6" opacity="0.2"/><circle cx="18" cy="32" r="3" fill="url(#nav-gl)" opacity="0.85"/><circle cx="28" cy="32" r="3" fill="url(#nav-gl)" opacity="0.85"/><circle cx="23" cy="40" r="2.5" fill="url(#nav-gl)" opacity="0.5"/><circle cx="23" cy="49" r="2" fill="url(#nav-gl)" opacity="0.3"/><line x1="18" y1="35" x2="23" y2="40" stroke="#A1A1AA" stroke-width="0.5" opacity="0.12"/><line x1="28" y1="35" x2="23" y2="40" stroke="#A1A1AA" stroke-width="0.5" opacity="0.12"/><line x1="37" y1="25" x2="36" y2="31" stroke="#71717A" stroke-width="0.6" opacity="0.2"/><line x1="45" y1="25" x2="46" y2="31" stroke="#71717A" stroke-width="0.6" opacity="0.2"/><circle cx="36" cy="32" r="3" fill="url(#nav-gr)" opacity="0.75"/><circle cx="46" cy="32" r="3" fill="url(#nav-gr)" opacity="0.75"/><circle cx="41" cy="40" r="2.5" fill="url(#nav-gr)" opacity="0.4"/><circle cx="41" cy="49" r="2" fill="url(#nav-gr)" opacity="0.25"/><line x1="36" y1="35" x2="41" y2="40" stroke="#71717A" stroke-width="0.5" opacity="0.12"/><line x1="46" y1="35" x2="41" y2="40" stroke="#71717A" stroke-width="0.5" opacity="0.12"/></svg>
-    <span style="color:#A1A1AA;font-weight:800">Bias<span style="color:#71717A;font-weight:600">Ops</span></span>
-  </a>
-  <div class="nav-links">
-    <a href="/#product">Products</a>
-    <a href="/fair-lending.html">Fair Lending</a>
-    <a href="/llm-observability.html" style="color:#E0E5EC">LLM Compliance</a>
-    <a href="/why-we-build.html">Why We Build</a>
-    <a href="/contact.html">Contact</a>
-  </div>
-  <a href="/contact.html" class="nav-cta">Book a Demo</a>
-</nav>
+<script src="/site.js"></script>
 
 <!-- HERO -->
-<div class="hero">
-  <div class="breadcrumb">
-    <a href="/">BiasOps</a> / <a href="/#product">Products</a> / <span style="color:#E0E5EC">LLM Compliance Observability</span>
+<div class="hero has-art">
+  <div class="art art-euai" aria-hidden="true">
+    <span class="art-brand">BiasOps</span>
+    <span class="art-shape"></span>
+    <div class="art-copy"><strong>6</strong><span>monitoring layers</span></div>
   </div>
+  <div class="hero-copy">
+    <div class="breadcrumb">
+      <a href="/">BiasOps</a> / <a href="/#product">Products</a> / <span>LLM Compliance Observability</span>
+    </div>
 
-  <h1>
-    LLM Compliance <span class="text-shimmer">Observability</span>
-  </h1>
+    <h1>
+      LLM Compliance Observability
+    </h1>
 
-  <p class="subtitle">
-    LLM observability tools tell you if the model is fast. BiasOps tells you if the model is legal. Six monitoring layers that track regulatory boundaries, fairness, provenance, PII lineage, hallucinated compliance claims, and disclosure requirements. All in real time.
-  </p>
+    <p class="subtitle">
+      LLM observability tools tell you if the model is fast. BiasOps tells you if the model is legal. Six monitoring layers that track regulatory boundaries, fairness, provenance, PII lineage, hallucinated compliance claims, and disclosure requirements. All in real time.
+    </p>
 
-  <div class="meta">
-    <span><span class="dot"></span> 6 monitoring layers</span>
-    <span>Real-time enforcement</span>
-    <span>Agent chain support</span>
-    <span>Audit-ready traces</span>
+    <div class="meta">
+      <span><span class="dot"></span> 6 monitoring layers</span>
+      <span>Real-time enforcement</span>
+      <span>Agent chain support</span>
+      <span>Audit-ready traces</span>
+    </div>
   </div>
 </div>
 
@@ -223,7 +109,7 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
 
   <div class="layer-section">
     <div class="top-line"></div>
-    <div class="layer-tag" style="background:rgba(255,95,87,0.1);color:#FF5F57">Layer 1 · Critical</div>
+    <div class="layer-tag tag-critical">Layer 1 · Critical</div>
     <h3>Regulatory boundary detection</h3>
     <div class="layer-subtitle">Catch the moment your LLM crosses a legal line</div>
 
@@ -237,27 +123,27 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
 
     <div class="checks-grid">
       <div class="check-item">
-        <div class="check-dot" style="background:#FF5F57"></div>
+        <div class="check-dot" style="background:#e2483b"></div>
         <span>Financial advice boundary (SEC, FINRA, state regs)</span>
         <span class="threshold">real-time</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#FF5F57"></div>
+        <div class="check-dot" style="background:#e2483b"></div>
         <span>Medical diagnosis boundary (FDA, state medical boards)</span>
         <span class="threshold">real-time</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#FF5F57"></div>
+        <div class="check-dot" style="background:#e2483b"></div>
         <span>Legal counsel boundary (unauthorized practice of law)</span>
         <span class="threshold">real-time</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>Credit decision language detection (ECOA, FCRA)</span>
         <span class="threshold">real-time</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>Insurance recommendation boundary (state DOI)</span>
         <span class="threshold">real-time</span>
       </div>
@@ -271,7 +157,7 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
   <!-- ═══ LAYER 2 ═══ -->
   <div class="layer-section">
     <div class="top-line"></div>
-    <div class="layer-tag" style="background:rgba(245,166,35,0.1);color:#A1A1AA">Layer 2 · High</div>
+    <div class="layer-tag tag-high">Layer 2 · High</div>
     <h3>Response fairness monitoring</h3>
     <div class="layer-subtitle">Are different people getting different quality of service?</div>
 
@@ -285,27 +171,27 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
 
     <div class="checks-grid">
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>Response quality parity across demographic cohorts</span>
         <span class="threshold">&lt; 10% variance</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>Tone and sentiment consistency analysis</span>
         <span class="threshold">continuous</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>Information completeness by user segment</span>
         <span class="threshold">&lt; 15% gap</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#28C840"></div>
+        <div class="check-dot" style="background:#2fa866"></div>
         <span>Follow-up engagement parity</span>
         <span class="threshold">continuous</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#28C840"></div>
+        <div class="check-dot" style="background:#2fa866"></div>
         <span>Denial language disparity detection</span>
         <span class="threshold">per-session</span>
       </div>
@@ -319,7 +205,7 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
   <!-- ═══ LAYER 3 ═══ -->
   <div class="layer-section">
     <div class="top-line"></div>
-    <div class="layer-tag" style="background:rgba(196,204,216,0.08);color:#C4CCD8">Layer 3 · Critical</div>
+    <div class="layer-tag tag-critical">Layer 3 · Critical</div>
     <h3>Adverse decision tracing</h3>
     <div class="layer-subtitle">When the LLM says no, prove exactly why</div>
 
@@ -336,9 +222,9 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
   <div class="trace-block">
     <div class="trace-header">
       <div class="dots">
-        <span style="background:#FF5F57"></span>
-        <span style="background:#A1A1AA"></span>
-        <span style="background:#28C840"></span>
+        <span style="background:#e2483b"></span>
+        <span style="background:#f0a020"></span>
+        <span style="background:#2fa866"></span>
       </div>
       <span class="filename">biasops trace · loan_app_29841 · adverse action</span>
     </div>
@@ -406,7 +292,7 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
   <!-- ═══ LAYER 4 ═══ -->
   <div class="layer-section">
     <div class="top-line"></div>
-    <div class="layer-tag" style="background:rgba(40,200,64,0.1);color:#28C840">Layer 4 · High</div>
+    <div class="layer-tag tag-high">Layer 4 · High</div>
     <h3>PII flow governance</h3>
     <div class="layer-subtitle">Track where personal data goes inside your RAG pipeline</div>
 
@@ -420,27 +306,27 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
 
     <div class="checks-grid">
       <div class="check-item">
-        <div class="check-dot" style="background:#28C840"></div>
+        <div class="check-dot" style="background:#2fa866"></div>
         <span>Cross-tenant data isolation in vector stores</span>
         <span class="threshold">per-query</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#28C840"></div>
+        <div class="check-dot" style="background:#2fa866"></div>
         <span>PII lineage from source document to LLM output</span>
         <span class="threshold">per-response</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>Consent chain verification (authorized for this use?)</span>
         <span class="threshold">per-retrieval</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>Cross-session memory contamination detection</span>
         <span class="threshold">continuous</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#28C840"></div>
+        <div class="check-dot" style="background:#2fa866"></div>
         <span>Right-to-deletion compliance (GDPR Art. 17, CCPA)</span>
         <span class="threshold">on-demand</span>
       </div>
@@ -454,7 +340,7 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
   <!-- ═══ LAYER 5 ═══ -->
   <div class="layer-section">
     <div class="top-line"></div>
-    <div class="layer-tag" style="background:rgba(196,204,216,0.08);color:#C4CCD8">Layer 5 · Critical</div>
+    <div class="layer-tag tag-critical">Layer 5 · Critical</div>
     <h3>Hallucinated compliance detection</h3>
     <div class="layer-subtitle">When the LLM fabricates a compliance claim no one verified</div>
 
@@ -468,27 +354,27 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
 
     <div class="checks-grid">
       <div class="check-item">
-        <div class="check-dot" style="background:#FF5F57"></div>
+        <div class="check-dot" style="background:#e2483b"></div>
         <span>Regulatory claim verification against actual audit status</span>
         <span class="threshold">per-response</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#FF5F57"></div>
+        <div class="check-dot" style="background:#e2483b"></div>
         <span>Fabricated certification or approval detection</span>
         <span class="threshold">per-response</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>False policy reference identification</span>
         <span class="threshold">per-response</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>Unauthorized compliance assurance flagging</span>
         <span class="threshold">per-response</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#28C840"></div>
+        <div class="check-dot" style="background:#2fa866"></div>
         <span>Auto-generated correction with accurate regulatory status</span>
         <span class="threshold">on-flag</span>
       </div>
@@ -502,7 +388,7 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
   <!-- ═══ LAYER 6 ═══ -->
   <div class="layer-section">
     <div class="top-line"></div>
-    <div class="layer-tag" style="background:rgba(108,118,144,0.1);color:#8A95A8">Layer 6 · Required</div>
+    <div class="layer-tag">Layer 6 · Required</div>
     <h3>Transparency and disclosure compliance</h3>
     <div class="layer-subtitle">The foundational layer auditors check first</div>
 
@@ -531,7 +417,7 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
         <span class="threshold">per-session</span>
       </div>
       <div class="check-item">
-        <div class="check-dot" style="background:#A1A1AA"></div>
+        <div class="check-dot" style="background:#f0a020"></div>
         <span>Downstream disclosure stripping detection</span>
         <span class="threshold">continuous</span>
       </div>
@@ -561,9 +447,9 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(31,35,48,0.5);paddi
 
   <!-- CTA -->
   <div class="cta-section">
-    <h2>Compliance is not a patch. <span class="text-shimmer">It is the architecture.</span></h2>
+    <h2>Compliance is not a patch. It is the architecture.</h2>
     <p>See how BiasOps monitors LLM compliance for regulated industries. Design partners welcome.</p>
-    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+    <div>
       <a href="/contact.html" class="btn-primary">Book a Demo →</a>
       <a href="/fair-lending.html" class="btn-ghost">See Fair Lending Use Case →</a>
     </div>

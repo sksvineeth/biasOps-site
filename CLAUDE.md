@@ -29,11 +29,19 @@ Tokens are CSS variables in `src/index.css` (`:root` = light, `:root[data-theme=
 - Don't name CSS classes after Tailwind utilities (`.table`, `.block`, ...) — they collide
 
 ## Pages
-- `src/components/BiasOpsLanding.jsx` — main SPA landing page
+- `src/components/BiasOpsLanding.jsx` — main SPA landing page (styled by `src/index.css`)
 - `public/fair-lending.html` — fair lending compliance deep-dive doc
 - `public/llm-observability.html` — LLM compliance observability deep-dive doc
+- `public/why-we-build.html` — founding vision doc
 - `public/contact.html` — contact/demo request form powered by Formspree
-- The static pages still use the older v5 dark "Silver Metal" styling
+- `public/blogs.html` — blog index (poster cards linking to Medium)
+
+### Static pages (shared shell)
+All five static pages use the same v6 look as the landing page through two shared files:
+- `public/site.css` — tokens, sidebar, buttons, footer, poster art (mirrors `src/index.css`) plus the document components (cards, dark "screen" blocks, tables, accordion, form). If a token changes in `src/index.css`, change it here too.
+- `public/site.js` — loaded first in `<body>`. Injects the sidebar and footer, handles the theme toggle and mobile menu, adds button chevrons and the CTA scan strip, builds the "On this page" index from `.content > h2` (shown at 1500px and wider), and drives the reading-progress bar on the sidebar edge.
+
+Each page keeps its own content markup and class names; only the `<head>`, nav and footer were replaced. Doc pages open with a `.hero.has-art` block (poster cover + `.hero-copy`).
 
 ## Main File
 Markup and content are in `src/components/BiasOpsLanding.jsx`; all styling is in `src/index.css`.
