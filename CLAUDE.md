@@ -51,7 +51,7 @@ Markup and content are in `src/components/BiasOpsLanding.jsx`; all styling is in
 `NAV`, `PRODUCTS`, `PACKS`, `STATS`, `FOOTER` at the top of the component file drive the sidebar, product table, pack cards, stats and footer.
 
 ### Page Sections (top to bottom)
-1. **Sidebar** — fixed dark column: vertical pixel wordmark, theme toggle, nav links, Book a demo. Collapses to a top bar with a menu under 860px
+1. **Sidebar** — fixed dark column: vertical pixel wordmark, theme toggle, nav links, Book a demo. Collapses to a top bar with a menu under 860px (the hero stacks from 1020px down)
 2. **Hero** — floating card collage (left) + eyebrow, h1, paragraph, two buttons (right)
 3. **Statement** — heading + button (left), paragraph + stats (right)
 4. **Product table** (`#product`) — Product / What it does / Actions
