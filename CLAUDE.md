@@ -20,7 +20,7 @@ Tokens are CSS variables in `src/index.css` (`:root` = light, `:root[data-theme=
 | `--card` | `#F8F8F8` | `#26262A` |
 | `--ink` (headings, dark buttons) | `#0B0B0C` | `#F5F5F6` |
 | `--text` | `#2C2D31` | `#D3D4D8` |
-| `--muted` | `#6A6C72` | `#9A9CA3` |
+| `--muted` | `#5C5E64` | `#9A9CA3` |
 | `--line` | `#D6D7DB` | `#36363C` |
 | `--accent` (links) | `#4A3FA6` | `#A99CFF` |
 
@@ -73,7 +73,8 @@ Light by default; toggle stores `biasops-theme` in localStorage and sets `data-t
 ## Deployment
 - **Vercel project**: `bias-ops-site`
 - **Production URL**: https://www.biasops.ai / https://biasops.ai
-- **Build**: `npx react-scripts build`
+- **Build**: `npx react-scripts build` (Vercel builds on deploy; `build/` is gitignored)
+- **Social preview**: `public/og-image.png` (1200×630), referenced by the Open Graph tags in `public/index.html`
 - **Local**: `npx serve -s build -l 3002`
 
 ## Related Repos

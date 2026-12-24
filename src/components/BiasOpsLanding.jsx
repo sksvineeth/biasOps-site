@@ -544,7 +544,7 @@ export default function BiasOpsLanding() {
           </div>
           <DotWordmark />
           <div className="foot-base">
-            <a href="mailto:Vineeth@biasops.ai">Vineeth@biasops.ai</a>
+            <a href="mailto:team@biasops.ai">team@biasops.ai</a>
             <span><Clock /> UTC</span>
             <span>© 2026 BiasOps · Apache 2.0 Licensed</span>
           </div>
