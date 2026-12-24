@@ -5,70 +5,66 @@ Marketing landing page for BiasOps — AI governance / fairness infrastructure p
 
 ## Tech Stack
 - **Framework**: Create React App (CRA)
-- **Styling**: Tailwind CSS v3 (tailwind.config.js)
-- **Fonts**: Plus Jakarta Sans (400-800), IBM Plex Mono (400, 500) via Google Fonts (loaded in public/index.html)
-- **Icons**: lucide-react (ArrowRight, ExternalLink, Github, ChevronDown, Mail, Linkedin)
+- **Styling**: Tailwind CSS v3 base + plain CSS classes in `src/index.css`
+- **Fonts**: Barlow (body, buttons), Inter Tight (headings), IBM Plex Mono (code) via Google Fonts (loaded in public/index.html)
+- **Icons**: lucide-react (ChevronRight, Github, Menu, Moon, Sun, X)
 
-## Design System — v5 Silver Metal on Void Black
+## Design System — v6 editorial light with dark sidebar
 
-| Token | Value |
-|----------------|-------|
-| `void` (bg) | `#09090B` |
-| `surface` | `#0F0F12` |
-| `surface-raised` | `#111114` |
-| `border` | `#141418` |
-| `border-light` | `#18181B` |
-| `silver` | `#C4CCD8` |
-| `silver-light` | `#E0E5EC` |
-| `silver-dark` | `#8A95A8` |
-| `text-secondary` | `#B0B8C9` |
-| `text-muted` | `#6C7690` |
-| `text-dim` | `#3E4559` |
+Tokens are CSS variables in `src/index.css` (`:root` = light, `:root[data-theme="dark"]` = dark).
+
+| Token | Light | Dark |
+|-------|-------|------|
+| `--side` (sidebar) | `#161618` | `#161618` |
+| `--bg` | `#E5E6E8` | `#1D1D20` |
+| `--card` | `#F8F8F8` | `#26262A` |
+| `--ink` (headings, dark buttons) | `#0B0B0C` | `#F5F5F6` |
+| `--text` | `#2C2D31` | `#D3D4D8` |
+| `--muted` | `#6A6C72` | `#9A9CA3` |
+| `--line` | `#D6D7DB` | `#36363C` |
+| `--accent` (links) | `#4A3FA6` | `#A99CFF` |
+
+- Headings: Inter Tight 700, letter-spacing -0.035em, line-height ~1
+- Buttons: 40px tall, 4px radius, 13px uppercase, 0.1em tracking, trailing chevron (`Btn` component: `dark`, `ghost`, `light`)
+- Don't name CSS classes after Tailwind utilities (`.table`, `.block`, ...) — they collide
 
 ## Pages
 - `src/components/BiasOpsLanding.jsx` — main SPA landing page
 - `public/fair-lending.html` — fair lending compliance deep-dive doc
 - `public/llm-observability.html` — LLM compliance observability deep-dive doc
 - `public/contact.html` — contact/demo request form powered by Formspree
+- The static pages still use the older v5 dark "Silver Metal" styling
 
 ## Main File
-Everything is in `src/components/BiasOpsLanding.jsx`. Contains:
+Markup and content are in `src/components/BiasOpsLanding.jsx`; all styling is in `src/index.css`.
 
 ### Helper Components
-- **`useReveal` / `Reveal`** — IntersectionObserver scroll-reveal with staggered delays and `cubic-bezier(0.16, 1, 0.3, 1)`
-- **`BiasOpsLogo`** — v5 Silver Metal balance scale with diamond fulcrum, imperative DOM animation engine cycling 4 states (idle 900ms/node, scan 220ms/node, bias detected with gold spark #FBBF24, enforce rebalance). Accepts `animate` and `onPhaseChange` props. Counter-based unique IDs.
-- **`BiasOpsIcon`** — Silver rounded square container 64x64 rx=14, diamond fulcrum, bright silver left cluster, darker steel right cluster.
-- **Wordmark** — "Bias" Silver #A1A1AA weight 800, "Ops" Steel #71717A weight 600
-- **`CinematicIntro`** — Gaming-style loading overlay with scanlines, pulse glow, animated logo, and loading bar
-- **`HeroCard`** — OpenLayer-style animated compliance check cards
-- **`NavDropdown`** — Dropdown nav component with ChevronDown icon rotation
-- **`ProductSection`** — Alternating product feature blocks with animated code/dashboard demos
-- **`TemplateCard`** — Marketplace policy template cards with tag pills
+- **`PixelWordmark` / `DotWordmark`** — "BIASOPS" drawn from a 6×5 bitmap (`GLYPHS`): solid for the sidebar, animated dot matrix for the footer
+- **`Mark`** — square pixel balance-scale mark
+- **`Btn`** — uppercase button link with chevron
+- **Hero collage** — `YamlCard`, `ChecksCard`, `HeatmapCard`, `ChartCard`, `ReportCard`, `SealCard` (illustrative demo data, `aria-hidden`)
+- **`PackArt`** — CSS-only poster covers for policy packs
+- **`ScanStrip`** — pixel scan animation in the CTA card
+- **`Clock`** — live UTC clock in the footer
+
+### Content arrays
+`NAV`, `PRODUCTS`, `PACKS`, `STATS`, `FOOTER` at the top of the component file drive the sidebar, product table, pack cards, stats and footer.
 
 ### Page Sections (top to bottom)
-1. **CinematicIntro** — Gaming-style loading overlay with animated logo
-2. **Background** — Noise texture (feTurbulence), grid, radial gradient orbs
-3. **Navbar** — Fixed, backdrop-blur, logo, Products/Docs dropdowns (with ChevronDown), Pricing, Sign in (links to app.biasops.ai/sign-in) + Book a Demo (links to /contact.html)
-4. **Hero** — Animated BiasOpsLogo with phase-aware ambient glow, pill badge, "Deploy Models You Can Defend" shimmer, hero CTA buttons (Book a Demo + View on GitHub with lucide-react icons), animated HeroCards
-5. **Product sections** — Policy Engine, Data Compliance, Model Compliance, LLM Compliance, Agent Governance, Audit & Reporting with animated demos
-6. **Policy Marketplace** — Template cards grid, GitHub link, CLI init command
-7. **CTA** — Logo + "Compliance is not a patch. It is the architecture." + Book a Demo button
-8. **Footer** — 5-column grid (Brand, Products, Use Cases, Resources, Company) with lucide-react icons on GitHub/LinkedIn/Mail links
+1. **Sidebar** — fixed dark column: vertical pixel wordmark, theme toggle, nav links, Book a demo. Collapses to a top bar with a menu under 860px
+2. **Hero** — floating card collage (left) + eyebrow, h1, paragraph, two buttons (right)
+3. **Statement** — heading + button (left), paragraph + stats (right)
+4. **Product table** (`#product`) — Product / What it does / Actions
+5. **Policy packs** (`#packs`) — three poster cards
+6. **CTA** (`#cta`) — framed card with scan strip
+7. **Footer** — mark, link columns, dot-matrix wordmark, email / clock / copyright
+
+### Theme
+Light by default; toggle stores `biasops-theme` in localStorage and sets `data-theme` on `<html>`.
 
 ### CTA Routing
 - All "Book a Demo" / CTA links point to `/contact.html` (not `#cta`)
 - Contact form submits to Formspree (`https://formspree.io/f/mqeywdzg`), redirects to `/contact.html?thanks=1` on success
-
-## CSS (`src/index.css`)
-- `.text-shimmer` — 135deg gradient, `background-size: 200% auto`, keyframe `-200%→200%`
-- `.hide-scrollbar` — WebKit + Firefox scrollbar hiding
-- `@keyframes shimmer` defined **outside** `@layer` (required for Tailwind v3)
-
-## Animations (tailwind.config.js)
-- `shimmer`: 4s linear infinite
-- `float`: 6s ease-in-out infinite (-8px translateY)
-- `gridPulse`: 8s ease-in-out infinite
-- `fadeIn`: 0.5s ease-out
 
 ## Environment
 - Sign-in link points directly to `https://app.biasops.ai/sign-in`
