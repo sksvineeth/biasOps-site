@@ -155,7 +155,7 @@
         '<div class="foot-base">' +
           '<a href="mailto:team@biasops.ai">team@biasops.ai</a>' +
           '<span><span class="mono" id="clock"></span> UTC</span>' +
-          "<span>© 2026 BiasOps · Apache 2.0 Licensed</span>" +
+          "<span>© 2026 BiasOps · MIT Licensed</span>" +
         "</div>";
       var clock = document.getElementById("clock");
       var tick = function () { clock.textContent = new Date().toISOString().slice(11, 19); };
